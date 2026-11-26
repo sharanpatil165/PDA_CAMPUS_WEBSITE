@@ -22,11 +22,12 @@ open index.html
 **Option 2 — Local server (recommended)**
 
 ```bash
-cd ~/Documents/smart-campus-pda
+git clone https://github.com/sharanpatil165/PDA_CAMPUS_WEBSITE.git
+cd PDA_CAMPUS_WEBSITE
 python3 -m http.server 8080
 ```
 
-Then visit: http.server 8080
+Then visit: [http://localhost:8080](http://localhost:8080)
 
 ## Project structure
 
@@ -39,7 +40,9 @@ Then visit: http.server 8080
 | `facilities.html` | Facility grid and details (`?id=library`, etc.) |
 | `assets/js/campus-data.js` | All campus location data |
 | `assets/js/app.js` | Search, map, page logic |
+| `assets/js/chatbot.js` | Keyword campus assistant chatbot |
 | `assets/js/theme.js` | Dark / light mode |
+| `assets/css/styles.css` | Custom styling and theme variables |
 
 ## Building photos (search shows images)
 

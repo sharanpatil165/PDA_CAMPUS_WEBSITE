@@ -827,3 +827,8 @@ function getItemsInBlock(blockId) {
   const faculty = campusData.faculty.filter((f) => f.blockId === blockId);
   return { departments: depts, facilities: facs, classrooms: rooms, labs, faculty };
 }
+// Add at the very bottom of assets/js/campus-data.js
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { campusData };
+}
+

@@ -144,17 +144,29 @@
       return indicator;
     }
 
-    function submitUserMessage(message) {
-      appendMessage("user", message);
-      const indicator = showTypingIndicator();
+     async function submitUserMessage(message) {
+  appendMessage("user", message);
+  const indicator = showTypingIndicator();
 
-      setTimeout(() => {
-        // Remove typing indicator
-        indicator.remove();
-        const responseHtml = generateBotResponse(message);
-        appendMessage("bot", responseHtml, true);
-      }, 700);
-    }
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message })
+    });
+
+    if (!res.ok) throw new Error("API unavailable");
+
+    const data = await res.json();
+    indicator.remove();
+    appendMessage("bot", data.reply, true);
+  } catch (err) {
+    // If you open index.html without internet/Vercel, it safely uses your old keyword search
+    indicator.remove();
+    const fallbackHtml = generateBotResponse(message);
+    appendMessage("bot", fallbackHtml, true);
+  }
+}
 
     function normalizeText(str) {
       return (str || "").toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g, "").trim();

@@ -5,7 +5,7 @@
   });
 
   function initChatbot() {
-    // 1. Create and inject style link or just HTML structure
+    // 1. Create and inject HTML structure
     const chatbotHtml = `
       <div id="pdacek-chatbot-widget" class="pdacek-chatbot-widget">
         <!-- Floating Chat Button -->
@@ -19,10 +19,10 @@
           <!-- Header -->
           <div class="chatbot-header">
             <div class="d-flex align-items-center gap-2">
-              <span class="bot-avatar">🤖</span>
+              <span class="bot-avatar">😎</span>
               <div>
-                <h4 class="chatbot-title m-0">PDA Campus Assistant</h4>
-                <small class="chatbot-status">Online · Ready to help</small>
+                <h4 class="chatbot-title m-0">PDACEK Campus Buddy</h4>
+                <small class="chatbot-status">Online · Here to help you around</small>
               </div>
             </div>
             <button id="pdacek-chatbot-close" class="chatbot-close-btn" aria-label="Close assistant">✕</button>
@@ -32,7 +32,7 @@
           <div id="pdacek-chat-messages" class="chat-messages-log">
             <div class="chat-message bot-msg">
               <div class="msg-bubble">
-                Hi there! 🎓 I am your <strong>PDACEK Campus Assistant</strong>. Ask me anything like <em>"Where is CSE?"</em> or <em>"Who is the HOD of Civil?"</em>!
+                Hey! 👋 Lost on campus or looking for a lab, cabin, or canteen? Ask me anything—I got you!
               </div>
             </div>
           </div>
@@ -40,11 +40,11 @@
           <!-- Quick Suggestions -->
           <div class="chat-suggestions-container">
             <div class="chat-suggestions-scroll">
-              <button type="button" class="suggestion-chip" data-query="Where is CSE department?">🏫 Where is CSE?</button>
-              <button type="button" class="suggestion-chip" data-query="Where is Canteen?">🍔 Canteen?</button>
-              <button type="button" class="suggestion-chip" data-query="Who is HOD of Civil?">👨‍🏫 Civil HOD?</button>
-              <button type="button" class="suggestion-chip" data-query="Where is Physics lab?">🔬 Physics Lab?</button>
-              <button type="button" class="suggestion-chip" data-query="Where is Library?">📚 Library?</button>
+              <button type="button" class="suggestion-chip" data-query="Where is the canteen and when does it close?">🍔 Hungry? Canteen</button>
+              <button type="button" class="suggestion-chip" data-query="Where is CSE department?">💻 CSE Block</button>
+              <button type="button" class="suggestion-chip" data-query="Where can I get printouts or xerox?">🖨️ Xerox Shop</button>
+              <button type="button" class="suggestion-chip" data-query="Who is HOD of Civil?">👨‍🏫 Civil HOD</button>
+              <button type="button" class="suggestion-chip" data-query="Where is Central Library?">📚 Library</button>
             </div>
           </div>
 
@@ -74,6 +74,7 @@
     const chatForm = document.getElementById("pdacek-chat-form");
     const chatInput = document.getElementById("pdacek-chat-input");
     const messagesLog = document.getElementById("pdacek-chat-messages");
+    let chatHistory = []; // Stores previous turns in the current session
 
     // Toggle Chat window
     toggleBtn.addEventListener("click", () => {
@@ -144,29 +145,41 @@
       return indicator;
     }
 
-     async function submitUserMessage(message) {
-  appendMessage("user", message);
-  const indicator = showTypingIndicator();
+    async function submitUserMessage(message) {
+      appendMessage("user", message);
+      const indicator = showTypingIndicator();
 
-  try {
-    const res = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message })
-    });
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message,
+            history: chatHistory
+          })
+        });
 
-    if (!res.ok) throw new Error("API unavailable");
+        if (!res.ok) throw new Error("API unavailable");
 
-    const data = await res.json();
-    indicator.remove();
-    appendMessage("bot", data.reply, true);
-  } catch (err) {
-    // If you open index.html without internet/Vercel, it safely uses your old keyword search
-    indicator.remove();
-    const fallbackHtml = generateBotResponse(message);
-    appendMessage("bot", fallbackHtml, true);
-  }
-}
+        const data = await res.json();
+        indicator.remove();
+        appendMessage("bot", data.reply, true);
+
+        // Save turn so the buddy remembers context for follow-ups
+        chatHistory.push({ role: "user", text: message });
+        chatHistory.push({ role: "model", text: data.reply });
+
+        // Keep only the last 10 messages (5 turns) so requests stay fast
+        if (chatHistory.length > 10) {
+          chatHistory = chatHistory.slice(-10);
+        }
+      } catch (err) {
+        // Fallback to local keyword matcher if offline / opened via file://
+        indicator.remove();
+        const fallbackHtml = generateBotResponse(message);
+        appendMessage("bot", fallbackHtml, true);
+      }
+    }
 
     function normalizeText(str) {
       return (str || "").toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g, "").trim();

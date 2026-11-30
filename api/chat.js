@@ -1,4 +1,4 @@
-const { campusData } = require("../assets/js/campus-data.js");
+const { campusData } = require("../assets/js/data/campus-data.js");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {

@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --pdacek-primary: #2563a8;
+  --pdacek-primary-light: #4a8fd4;
+  --pdacek-accent: #c9a227;
+  --pdacek-accent-hover: #ddb52e;
+  --pdacek-bg: #f5f0e8;
+  --pdacek-surface: #fdf9f3;
+  --pdacek-text: #2a1f0e;
+  --pdacek-text-muted: #7a6a55;
+  --pdacek-border: #e2d8c8;
+  --pdacek-shadow: 0 4px 20px rgba(60, 40, 10, 0.09);
+  --pdacek-shadow-lg: 0 12px 36px rgba(26, 58, 107, 0.14);
+  --pdacek-hero-overlay: rgba(30, 80, 150, 0.18);
+  --pdacek-success: #198754;
+  --pdacek-danger: #dc3545;
+  --pdacek-map-hover: rgba(74, 143, 212, 0.35);
+  --pdacek-map-active: rgba(74, 143, 212, 0.55);
+  --pdacek-sky-start: #6db8e8;
+  --pdacek-sky-end: #a8d8f0;
+  --pdacek-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --pdacek-primary: #4a9de0;
+  --pdacek-primary-light: #6bb5f0;
+  --pdacek-accent: #e0b83d;
+  --pdacek-accent-hover: #f0cc55;
+  --pdacek-bg: #12100c;
+  --pdacek-surface: #1c1812;
+  --pdacek-text: #f0ead8;
+  --pdacek-text-muted: #9a9080;
+  --pdacek-border: #2e2820;
+  --pdacek-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  --pdacek-shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.6);
+  --pdacek-hero-overlay: rgba(10, 20, 35, 0.75);
+  --pdacek-sky-start: #1a3a5c;
+  --pdacek-sky-end: #0f2840;
+}

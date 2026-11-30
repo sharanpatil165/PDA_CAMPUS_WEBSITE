@@ -1,0 +1,187 @@
+body {
+  background-color: var(--pdacek-bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  color: var(--pdacek-text);
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--pdacek-accent);
+  color: #1a1a2e;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pdacek-accent);
+  outline-offset: 3px;
+}
+
+main {
+  flex: 1;
+}
+
+/* Navbar */
+.navbar-pdacek {
+  background: var(--pdacek-surface) !important;
+  border-bottom: 1px solid var(--pdacek-border);
+  box-shadow: var(--pdacek-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar-pdacek .navbar-brand {
+  font-weight: 700;
+  color: var(--pdacek-primary) !important;
+}
+
+.navbar-pdacek .nav-link {
+  color: var(--pdacek-text) !important;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  padding-inline: 0.75rem !important;
+  transition: color 0.2s, background-color 0.2s, transform 0.2s var(--pdacek-ease-spring);
+}
+
+.navbar-pdacek .nav-link:hover,
+.navbar-pdacek .nav-link.active {
+  color: var(--pdacek-primary) !important;
+  background: rgba(37, 99, 168, 0.1);
+}
+
+[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* Buttons */
+.btn {
+  border-radius: 0.65rem;
+  font-weight: 600;
+  transition: transform 0.22s var(--pdacek-ease-spring), box-shadow 0.22s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-pdacek-primary {
+  background: var(--pdacek-primary);
+  border-color: var(--pdacek-primary);
+  color: #fff;
+}
+
+.btn-pdacek-primary:hover {
+  background: var(--pdacek-primary-light);
+  border-color: var(--pdacek-primary-light);
+  color: #fff;
+}
+
+.btn-pdacek-accent {
+  background: var(--pdacek-accent);
+  border-color: var(--pdacek-accent);
+  color: #1a1a2e;
+  font-weight: 600;
+}
+
+.btn-pdacek-accent:hover {
+  background: var(--pdacek-accent-hover);
+  border-color: var(--pdacek-accent-hover);
+  color: #1a1a2e;
+}
+
+/* Cards & Typography */
+.card-pdacek {
+  background: var(--pdacek-surface);
+  border: 1px solid var(--pdacek-border);
+  border-radius: 1rem;
+  box-shadow: var(--pdacek-shadow);
+  transition: transform 0.35s var(--pdacek-ease-spring), box-shadow 0.35s ease, border-color 0.25s ease;
+  height: 100%;
+  will-change: transform;
+}
+
+.card-pdacek:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--pdacek-shadow-lg);
+  border-color: var(--pdacek-primary-light);
+}
+
+.card-pdacek .card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  transition: transform 0.35s var(--pdacek-ease-spring);
+}
+
+.card-pdacek:hover .card-icon {
+  transform: scale(1.12) translateY(-2px);
+}
+
+.card-pdacek--with-photo {
+  padding: 0 !important;
+}
+
+.section-title {
+  color: var(--pdacek-primary);
+  font-weight: 700;
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.text-muted-pdacek {
+  color: var(--pdacek-text-muted) !important;
+}
+
+/* Badges */
+.badge-type {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.badge-dept { background: var(--pdacek-primary); color: #fff; }
+.badge-classroom { background: #6f42c1; color: #fff; }
+.badge-facility { background: var(--pdacek-accent); color: #1a1a2e; }
+.badge-faculty { background: #0d9488; color: #fff; }
+.badge-lab { background: #198754; color: #fff; }
+
+/* Empty State (consolidated) */
+.empty-state {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  background: var(--pdacek-surface);
+  border: 1px dashed var(--pdacek-border);
+  border-radius: 1rem;
+  color: var(--pdacek-text-muted);
+}
+
+.empty-state .empty-icon {
+  font-size: 2.75rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.6;
+}
+
+/* Footer */
+.footer-pdacek {
+  background: var(--pdacek-surface);
+  border-top: 1px solid var(--pdacek-border);
+  padding: 2rem 0;
+  margin-top: auto;
+  color: var(--pdacek-text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-pdacek a {
+  color: var(--pdacek-primary);
+}

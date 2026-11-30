@@ -51,6 +51,47 @@
   </header>
 
   <main>
+    <section class="py-5" id="visitor-guide-app" data-animate>
+      <div class="container">
+        <div class="visitor-guide-card">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div>
+              <span class="badge-type badge-facility mb-2 d-inline-block">Visitor &amp; Parent Guide</span>
+              <h2 class="h3 fw-bold mb-1">New to Campus? Start Here</h2>
+              <p class="text-muted-pdacek small mb-0">Tap what you need, or pick where you're standing to get real photo landmarks &amp; voice directions.</p>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <p class="small fw-semibold text-muted-pdacek mb-2">What are you here for?</p>
+            <div class="intent-grid">
+              <button type="button" class="intent-btn active" data-vg-intent="accounts">💵 Pay Fees / Admission</button>
+              <button type="button" class="intent-btn" data-vg-intent="admin">🏛️ Meet Principal / Office</button>
+              <button type="button" class="intent-btn" data-vg-intent="fy">🎓 1st Year Classes</button>
+              <button type="button" class="intent-btn" data-vg-intent="scholarship">💸 Scholarship Office</button>
+              <button type="button" class="intent-btn" data-vg-intent="library">📚 Central Library</button>
+              <button type="button" class="intent-btn" data-vg-intent="canteen">🍔 Canteen / Food</button>
+              <button type="button" class="intent-btn" data-vg-intent="bank">🏦 Bank / ATM</button>
+              <button type="button" class="intent-btn" data-vg-intent="parking-1">🅿️ Visitor Parking</button>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="vg-from" class="form-label small fw-semibold mb-1">Where are you standing right now?</label>
+              <select id="vg-from" class="form-select"></select>
+            </div>
+            <div class="col-md-6">
+              <label for="vg-to" class="form-label small fw-semibold mb-1">Where do you want to go?</label>
+              <select id="vg-to" class="form-select"></select>
+            </div>
+          </div>
+
+          <div id="vg-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="py-5" data-animate>
       <div class="container">
         <h2 class="section-title text-center">About the College</h2>
@@ -166,6 +207,7 @@
   <script src="assets/js/core/layout.js"></script>
   <script src="assets/js/core/lenis-motion.js"></script>
   <script src="assets/js/pages/search.js"></script>
+  <script src="assets/js/pages/visitor-guide.js"></script>
   <script src="assets/js/flux-lines.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {

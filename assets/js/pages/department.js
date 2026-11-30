@@ -62,8 +62,13 @@
     let labsDetailHtml = "";
     if (deptLabs.length > 0) {
       labsDetailHtml = deptLabs
-        .map(
-          (l) => `
+        .map((l) => {
+          const extraPhotos = Array.isArray(l.altPhotos) && l.altPhotos.length
+            ? `<div class="d-flex flex-wrap gap-2 mt-2">${l.altPhotos
+                .map((p) => renderLocationImage(`assets/img/buildings/${p}`, l.name, "sm"))
+                .join("")}</div>`
+            : "";
+          return `
         <div class="card-pdacek p-4 mb-4">
           <div class="row g-3 align-items-center">
             <div class="col-md-4">${renderLocationImage(window.getLabImageUrl(l), l.name, "card")}</div>
@@ -71,10 +76,11 @@
               <h3 class="h6 fw-bold mb-1">${escapeHtml(l.name)}</h3>
               <p class="small text-muted-pdacek mb-1">${escapeHtml(l.description || "")}</p>
               <p class="small mb-0"><strong>Equipment:</strong> ${escapeHtml(l.equipment || "—")}</p>
+              ${extraPhotos}
             </div>
           </div>
-        </div>`
-        )
+        </div>`;
+        })
         .join("");
     }
 

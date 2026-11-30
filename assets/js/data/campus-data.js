@@ -41,7 +41,7 @@ const campusData = {
     { id: "block-i", name: "Ceramic & Cement Technology Block", description: "CCT refractory, glass, and materials labs.", svgRegionId: "region-cct", imageKey: "cct", photo: "cct-department.jpg" },
     { id: "block-k", name: "Basic Sciences Block", description: "Physics, Chemistry, Mathematics, and Humanities & Social Sciences departments.", svgRegionId: "region-science", imageKey: "science", photo: "chemistry-dept.jpg" },
     { id: "block-l", name: "First Year Block", description: "Common first-year classrooms and tutorial halls.", svgRegionId: "region-fy", imageKey: "fy", photo: "1st-yearblock.jpg" },
-    { id: "block-p", name: "School of Architecture", description: "P.D. Salgar School of Architecture (PDSSSA). Design studios, architecture offices, and classrooms.", svgRegionId: "region-arch", imageKey: "arch" },
+    { id: "block-p", name: "School of Architecture (PDSSSA)", description: "Poojya Dr. Shivakumar Swamiji School of Architecture. Design studios, architecture offices, and classrooms.", svgRegionId: "region-arch", imageKey: "arch" },
     { id: "block-m", name: "Central Library", description: "Multi-storey library with reading halls and digital resources.", svgRegionId: "region-library", imageKey: "library", photo: "library.jpg" },
     { id: "block-n", name: "Student Services Zone", description: "Canteen, Canara Bank, Post Office, Xerox, 900-seat AC Auditorium, Sports & SAC.", svgRegionId: "region-services", imageKey: "canteen", photo: "canteen.jpg" },
     { id: "block-o", name: "Student Hostel Block", description: "Residential hostel facilities for campus students.", svgRegionId: "region-hostel", imageKey: "hostel" },
@@ -78,7 +78,7 @@ const campusData = {
       name: "Automobile Engineering",
       blockId: "block-c",
       floor: "Ground Floor",
-      hod: "Department Office — Ground Floor",
+      hod: "Prof. Shivakumar A. Patil — Associate Professor & HOD",
       photo: "mechanical-dept.jpg",
       directions: "Inside the Mechanical & Automobile block. Follow Automobile Engineering signs from the workshop entrance.",
       keywords: ["automobile", "auto", "vehicle", "automotive"],
@@ -126,7 +126,7 @@ const campusData = {
       name: "Electrical & Electronics Engineering",
       blockId: "block-e",
       floor: "Ground & 1st Floor",
-      hod: "Dr. Sangamesh G Sakri — Assoc. Prof & HOD",
+      hod: "Dr. M. S. Aspalli — Professor & HOD",
       photo: "eee-dept.jpg",
       directions: "Adjacent to ECE block on the middle academic zone. Look for high-voltage lab warning boards.",
       keywords: ["eee", "electrical", "power"],
@@ -174,7 +174,7 @@ const campusData = {
       name: "Information Science & Engineering",
       blockId: "block-g",
       floor: "1st & 2nd Floor",
-      hod: "Department Office — 1st Floor",
+      hod: "Dr. Uday Balagar — Associate Professor & HOD",
       photo: "ise-dept.jpg",
       directions: "East of CSE block along the West Academic Zone; shared pathway with AIML program signage.",
       keywords: ["ise", "information science", "aiml", "software"],
@@ -198,7 +198,7 @@ const campusData = {
       name: "Ceramic & Cement Technology",
       blockId: "block-i",
       floor: "Ground & 1st Floor",
-      hod: "Department Office — Ground Floor",
+      hod: "Dr. Baburao N. Sherikar — Associate Professor & HOD",
       photo: "cct-department.jpg",
       directions: "North end of the central road; look for materials and kiln lab indicators.",
       keywords: ["cct", "ceramic", "cement"],
@@ -259,9 +259,9 @@ const campusData = {
       name: "Architecture (B.Arch) — PDSSSA",
       blockId: "block-p",
       floor: "Ground & 1st Floor",
-      hod: "School of Architecture — HOD",
+      hod: "Prof. Vijaylaxmi K. Biradar — Professor & HOD",
       directions: "From main gate, turn right immediately past Parking 2. The Architecture block (PDSSSA) is on your right side.",
-      keywords: ["architecture", "arch", "barch", "design", "pdsssa", "salgar"],
+      keywords: ["architecture", "arch", "barch", "design", "pdsssa", "shivakumar swamiji"],
       classrooms: ["ARCH-101", "ARCH-102", "Studio-1", "Studio-2"],
       labs: ["Model Making Lab", "Computer Applications Lab"]
     }
@@ -323,9 +323,15 @@ const campusData = {
     { id: "ece-gangadhar", name: "Dr. Gangadhar S. Biradar", role: "Associate Professor", department: "ECE", deptId: "ece", room: "ECE-202", blockId: "block-d", floor: "2nd Floor", keywords: ["associate professor", "electronics"] },
 
     // EEE Department
-    { id: "eee-hod", name: "Dr. Sangamesh G Sakri", role: "Associate Professor & HOD", department: "EEE", deptId: "eee", room: "EEE-201", blockId: "block-e", floor: "2nd Floor", keywords: ["hod", "electrical", "eee"] },
-    { id: "eee-aspalli", name: "Dr. M S Aspalli", role: "Professor", department: "EEE", deptId: "eee", room: "EEE-202", blockId: "block-e", floor: "2nd Floor", keywords: ["professor", "electrical"] },
+    { id: "eee-hod", name: "Dr. M. S. Aspalli", role: "Professor & HOD", department: "EEE", deptId: "eee", room: "EEE-201", blockId: "block-e", floor: "2nd Floor", keywords: ["hod", "electrical", "eee"] },
+    { id: "eee-sakri", name: "Dr. Sangamesh G Sakri", role: "Associate Professor", department: "EEE", deptId: "eee", room: "EEE-202", blockId: "block-e", floor: "2nd Floor", keywords: ["associate professor", "electrical", "eee"] },
     { id: "eee-navindgi", name: "Dr. M C Navindgi", role: "Professor", department: "EEE", deptId: "eee", room: "EEE-203", blockId: "block-e", floor: "1st Floor", keywords: ["professor", "electrical"] },
+
+    // ISE, CCT, Auto & Architecture HODs
+    { id: "ise-hod", name: "Dr. Uday Balagar", role: "Associate Professor & HOD", department: "ISE", deptId: "ise", room: "ISE-101", blockId: "block-g", floor: "1st Floor", keywords: ["hod", "information science", "ise"] },
+    { id: "cct-hod", name: "Dr. Baburao N. Sherikar", role: "Associate Professor & HOD", department: "CCT", deptId: "cct", room: "CCT-101", blockId: "block-i", floor: "Ground Floor", keywords: ["hod", "ceramic", "cement", "cct"] },
+    { id: "auto-hod", name: "Prof. Shivakumar A. Patil", role: "Associate Professor & HOD", department: "Automobile", deptId: "auto", room: "AUTO-101", blockId: "block-c", floor: "Ground Floor", keywords: ["hod", "automobile", "auto"] },
+    { id: "arch-hod", name: "Prof. Vijaylaxmi K. Biradar", role: "Professor & HOD", department: "Architecture", deptId: "arch", room: "ARCH-101", blockId: "block-p", floor: "Ground Floor", keywords: ["hod", "architecture", "pdsssa"] },
 
     // Mechanical Department
     { id: "mech-hod", name: "Dr. Srinivas V Valmiki", role: "Professor & HOD", department: "Mechanical", deptId: "mech", room: "Mech-200", blockId: "block-c", floor: "1st Floor", keywords: ["hod", "mechanical"] },
@@ -353,8 +359,8 @@ const campusData = {
       photo: "library.jpg",
       altPhotos: ["library2.jpg"],
       directions: "From main gate, walk straight past Admin Block; the Central Library is straight ahead at the academic core.",
-      keywords: ["library", "books", "reading"],
-      description: "Well-stocked central library with technical books, journals, digital resources, and reading halls."
+      keywords: ["library", "books", "reading", "ieee", "vtu e-consortium", "digital library"],
+      description: "Central library with textbooks, reference collections, reading halls, digital library, and VTU e-Consortium access (IEEE IEL, SpringerLink, ScienceDirect, ASCE, ASME, DELNET)."
     },
     {
       id: "canteen",
@@ -394,14 +400,14 @@ const campusData = {
     },
     {
       id: "sac",
-      name: "Student Activity Centre (SAC)",
+      name: "Student Activity Centre (SAC) — NCC & NSS",
       category: "Student Life",
       blockId: "block-n",
       floor: "Ground & 1st Floor",
       hours: "Mon–Sat: 9:00 AM – 5:00 PM",
       directions: "Student Services Zone, next to sports ground entrance.",
-      keywords: ["sac", "activities", "clubs"],
-      description: "Student clubs, meetings, and co-curricular activities."
+      keywords: ["sac", "activities", "clubs", "ncc", "nss", "nirman"],
+      description: "Hub for student clubs (including NIRMAN), NCC, NSS, and co-curricular activities."
     },
     {
       id: "sports",
@@ -492,8 +498,8 @@ const campusData = {
       floor: "Ground Floor",
       hours: "Mon–Sat: 10:00 AM – 5:00 PM",
       directions: "CSE block ground floor wing.",
-      keywords: ["placement", "tpo", "career"],
-      description: "Campus recruitment, internships, and career guidance."
+      keywords: ["placement", "tpo", "career", "tcs", "wipro", "infosys", "bosch", "amazon"],
+      description: "Career Guidance & Training Cell: pre-placement training and campus drives (TCS, Wipro, Infosys, Cognizant, Accenture, Capgemini, Bosch, L&T, Cisco, Juspay; avg ₹4–5 LPA, highest ₹6–10 LPA)."
     },
     {
       id: "skill-labs",
@@ -550,8 +556,20 @@ const campusData = {
       floor: "Ground to 3rd Floor",
       hours: "24/7 for residents",
       directions: "Walk past the Student Services Zone (Canteen/Bank) towards the far northeast end of the campus road.",
-      keywords: ["hostel", "rooms", "dorm", "accommodation", "residence", "mess"],
-      description: "Separate on-campus hostel accommodations with boarding, lodging, and 24/7 security."
+      keywords: ["hostel", "rooms", "dorm", "accommodation", "residence", "mess", "fees"],
+      description: "Separate boys' and girls' hostels with Wi-Fi, common rooms, mess (~₹2,000–₹3,000/month), and 24/7 security. Annual room rent ranges ~₹25,000–₹40,000 (+ ~₹5,000 refundable deposit)."
+    },
+    {
+      id: "transport",
+      name: "Campus Bus & Transport Point",
+      category: "Services",
+      blockId: "block-gate",
+      floor: "Ground Level",
+      hours: "Morning & Evening College Bus Timings",
+      photo: "main-gate.jpg",
+      directions: "Main Gate entrance on Station Road / Aiwan-E-Shahi Area; accessible via college buses, city buses, and autos from Kalaburagi Railway Station.",
+      keywords: ["bus", "transport", "commute", "auto", "railway station"],
+      description: "College transport buses serving Kalaburagi city routes, plus frequent city buses and auto-rickshaws at the Main Gate."
     },
     {
       id: "parking-1",

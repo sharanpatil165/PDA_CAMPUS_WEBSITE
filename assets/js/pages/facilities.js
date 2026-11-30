@@ -18,6 +18,14 @@
 
       const block = window.getBlock(facility.blockId);
       const facilityImage = window.getRecordImageUrl(facility, "facility");
+      const galleryHtml = Array.isArray(facility.altPhotos) && facility.altPhotos.length
+        ? `<div class="mt-4">
+            <h2 class="h6 fw-bold mb-2">More Photos</h2>
+            <div class="d-flex flex-wrap gap-2">
+              ${facility.altPhotos.map((p) => renderLocationImage(`assets/img/buildings/${p}`, facility.name, "md")).join("")}
+            </div>
+          </div>`
+        : "";
       detail.innerHTML = `
         <div class="detail-hero mb-4">
           <div class="container">
@@ -37,6 +45,7 @@
                 <h2 class="h5 section-title mt-4">Directions</h2>
                 <p class="mb-3">${escapeHtml(facility.directions)}</p>
                 <a href="map.html?highlight=${encodeURIComponent(facility.blockId)}" class="btn btn-pdacek-accent">View on campus map</a>
+                ${galleryHtml}
               </div>
             </div>
             <div class="col-lg-4">

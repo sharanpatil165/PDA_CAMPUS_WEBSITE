@@ -295,19 +295,7 @@
       (d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.label)}</option>`
     ).join("");
 
-    let isSpeaking = false;
-
-    function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      isSpeaking = false;
-      const btn = document.getElementById("vg-speak-btn");
-      if (btn) btn.textContent = "🔊 Speak Directions";
-    }
-
     function renderRoute() {
-      stopSpeech();
       const fromId = fromSelect.value;
       const toId = toSelect.value;
       const startObj = START_POINTS.find((s) => s.id === fromId) || START_POINTS[0];
@@ -349,10 +337,7 @@
                 ${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
               </ol>
               <div class="d-flex flex-wrap gap-2">
-                <button type="button" id="vg-speak-btn" class="btn btn-sm btn-pdacek-accent">
-                  🔊 Speak Directions
-                </button>
-                <a href="map.html?highlight=${encodeURIComponent(dest.blockId)}" class="btn btn-sm btn-outline-primary">
+                <a href="map.html?highlight=${encodeURIComponent(dest.blockId)}" class="btn btn-sm btn-pdacek-accent">
                   🗺️ Show on Map
                 </a>
                 <a href="${escapeHtml(dest.detailUrl)}" class="btn btn-sm btn-outline-secondary">
@@ -366,35 +351,6 @@
           </div>
         </div>
       `;
-
-      const speakBtn = document.getElementById("vg-speak-btn");
-      if (speakBtn) {
-        speakBtn.addEventListener("click", () => {
-          if (!("speechSynthesis" in window)) {
-            alert("Voice readout is not supported in this browser.");
-            return;
-          }
-          if (isSpeaking) {
-            stopSpeech();
-            return;
-          }
-          const text = `Directions to ${dest.title}, located on ${dest.floor}. ${steps.join(" ")}`;
-          const utterance = new SpeechSynthesisUtterance(text);
-          utterance.lang = "en-IN";
-          utterance.rate = 0.95;
-          utterance.onend = () => {
-            isSpeaking = false;
-            speakBtn.textContent = "🔊 Speak Directions";
-          };
-          utterance.onerror = () => {
-            isSpeaking = false;
-            speakBtn.textContent = "🔊 Speak Directions";
-          };
-          isSpeaking = true;
-          speakBtn.textContent = "⏹️ Stop Speaking";
-          window.speechSynthesis.speak(utterance);
-        });
-      }
     }
 
     fromSelect.addEventListener("change", renderRoute);

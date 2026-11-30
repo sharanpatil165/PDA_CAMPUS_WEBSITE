@@ -92,7 +92,7 @@
     const sidebar = document.getElementById("map-sidebar-content");
     if (!mapEl || !sidebar) return;
 
-    if (typeof window.L === "undefined") {
+    if (!window.L || typeof window.L.map !== "function" || typeof window.L.tileLayer !== "function") {
       sidebar.innerHTML = `<p class="text-danger small mb-0">Map library failed to load. Please check your internet connection or use the Google Map below.</p>`;
       return;
     }

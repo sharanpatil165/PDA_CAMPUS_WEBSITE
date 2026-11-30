@@ -26,11 +26,14 @@
             </div>
           </div>`
         : "";
+      const heroPhotoHtml = facilityImage
+        ? `<div class="detail-hero-photo mb-3">${renderLocationImage(facilityImage, facility.name, "hero")}</div>`
+        : "";
       detail.innerHTML = `
         <div class="detail-hero mb-4">
           <div class="container">
             <a href="facilities.html" class="small text-muted-pdacek d-inline-block mb-2">← All facilities</a>
-            <div class="detail-hero-photo mb-3">${renderLocationImage(facilityImage, facility.name, "hero")}</div>
+            ${heroPhotoHtml}
             <span class="badge-type badge-facility mb-2 d-inline-block">Facility</span>
             <h1 class="display-6 fw-bold">${escapeHtml(facility.name)}</h1>
             <p class="text-muted-pdacek mb-0">${escapeHtml(facility.category)} · ${escapeHtml(block?.name || "")}</p>
@@ -71,11 +74,14 @@
       grid.innerHTML = window.campusData.facilities
         .map((f) => {
           const img = window.getRecordImageUrl(f, "facility");
+          const photoHtml = img
+            ? `<div class="facility-card-photo">${renderLocationImage(img, f.name, "card")}</div>`
+            : "";
           return `
             <div class="col-md-6 col-lg-4">
               <a href="facilities.html?id=${encodeURIComponent(f.id)}" class="text-decoration-none facility-card-link">
                 <div class="card-pdacek card-pdacek--with-photo h-100 overflow-hidden">
-                  <div class="facility-card-photo">${renderLocationImage(img, f.name, "card")}</div>
+                  ${photoHtml}
                   <div class="p-4">
                     <span class="badge-type badge-facility mb-2 d-inline-block">${escapeHtml(f.category)}</span>
                     <h3 class="h5 text-body">${escapeHtml(f.name)}</h3>

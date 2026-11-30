@@ -566,7 +566,6 @@ const campusData = {
       blockId: "block-gate",
       floor: "Ground Level",
       hours: "Morning & Evening College Bus Timings",
-      photo: "main-gate.jpg",
       directions: "Main Gate entrance on Station Road / Aiwan-E-Shahi Area; accessible via college buses, city buses, and autos from Kalaburagi Railway Station.",
       keywords: ["bus", "transport", "commute", "auto", "railway station"],
       description: "College transport buses serving Kalaburagi city routes, plus frequent city buses and auto-rickshaws at the Main Gate."
@@ -695,7 +694,7 @@ function getLocationImageUrl(type, id, blockId, deptId) {
   }
   if (type === "facility") {
     const fac = getFacility(id);
-    if (fac?.photo) return `${base}/${fac.photo}`;
+    return fac?.photo ? `${base}/${fac.photo}` : "";
   }
   if (type === "classroom" && deptId) {
     const dept = getDepartment(deptId);
@@ -723,7 +722,7 @@ function getRecordImageUrl(record, type) {
   if (record.photo) return buildImageUrl(record.photo);
   if (record.image) return record.image;
   if (type === "department") return getLocationImageUrl("department", record.id, record.blockId);
-  if (type === "facility") return getLocationImageUrl("facility", record.id, record.blockId);
+  if (type === "facility") return record.photo ? buildImageUrl(record.photo) : "";
   if (type === "block") {
     const block = getBlock(record.id);
     if (block?.photo) return buildImageUrl(block.photo);

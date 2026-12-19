@@ -55,15 +55,6 @@
         "The Canteen & Services Zone is on your right."
       ]
     },
-    "block-o": {
-      path: "M 380 570 L 380 300 L 660 300 L 660 200",
-      steps: [
-        "Start at the Main Gate.",
-        "Walk straight past the Library to the central junction.",
-        "Turn right and walk east past the Services Zone.",
-        "Continue north. The Hostel is ahead on your right."
-      ]
-    },
     "block-f": {
       path: "M 380 570 L 380 300 L 110 300 L 110 270",
       steps: [

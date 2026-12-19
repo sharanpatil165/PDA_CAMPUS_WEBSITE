@@ -276,7 +276,7 @@
       const isLookingForLab = msg.includes("lab") || msg.includes("laboratory") || msg.includes("practical");
       const isLookingForHOD = msg.includes("hod") || msg.includes("head") || msg.includes("professor") || msg.includes("faculty") || msg.includes("teacher") || msg.includes("role") || msg.includes("sir") || msg.includes("mam");
       const isLookingForClassroom = msg.includes("room") || msg.includes("classroom") || msg.includes("class") || msg.includes("lh-") || msg.includes("ce-") || msg.includes("me-") || msg.includes("ec-") || msg.includes("cs-") || msg.includes("is-") || msg.includes("fy-");
-      const isLookingForFacility = msg.includes("facility") || msg.includes("canteen") || msg.includes("library") || msg.includes("xerox") || msg.includes("bank") || msg.includes("post") || msg.includes("sports") || msg.includes("hostel");
+      const isLookingForFacility = msg.includes("facility") || msg.includes("canteen") || msg.includes("library") || msg.includes("xerox") || msg.includes("bank") || msg.includes("post") || msg.includes("sports");
 
       items.forEach(item => {
         let score = 0;

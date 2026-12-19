@@ -44,7 +44,6 @@ const campusData = {
     { id: "block-p", name: "School of Architecture (PDSSSA)", description: "Poojya Dr. Shivakumar Swamiji School of Architecture. Design studios, architecture offices, and classrooms.", svgRegionId: "region-arch", imageKey: "arch" },
     { id: "block-m", name: "Central Library", description: "Multi-storey library with reading halls and digital resources.", svgRegionId: "region-library", imageKey: "library", photo: "library.jpg" },
     { id: "block-n", name: "Student Services Zone", description: "Canteen, Canara Bank, Post Office, Xerox, 900-seat AC Auditorium, Sports & SAC.", svgRegionId: "region-services", imageKey: "canteen", photo: "canteen.jpg" },
-    { id: "block-o", name: "Student Hostel Block", description: "Residential hostel facilities for campus students.", svgRegionId: "region-hostel", imageKey: "hostel" },
     { id: "block-gate", name: "Main Gate", description: "Main entrance to the PDACEK campus. Security cabin, visitor registration, and start of the central road.", svgRegionId: "region-gate", imageKey: "gate", photo: "main-gate.jpg" }
   ],
 
@@ -421,17 +420,6 @@ const campusData = {
       description: "Outdoor sports grounds plus indoor badminton courts, table tennis, and gymnasia."
     },
     {
-      id: "medical",
-      name: "Medical / Health Centre",
-      category: "Health",
-      blockId: "block-a",
-      floor: "Ground Floor",
-      hours: "Mon–Sat: 9:00 AM – 4:00 PM",
-      directions: "Administrative block, ground floor near main reception.",
-      keywords: ["medical", "health", "clinic", "first aid", "hospital"],
-      description: "First-aid support on campus, with nearby society-run Sangameshwar Hospital (~1 km) and Basaveshwar Hospital (~2 km)."
-    },
-    {
       id: "bank",
       name: "Canara Bank (Campus Branch)",
       category: "Services",
@@ -502,17 +490,6 @@ const campusData = {
       description: "Career Guidance & Training Cell: pre-placement training and campus drives (TCS, Wipro, Infosys, Cognizant, Accenture, Capgemini, Bosch, L&T, Cisco, Juspay; avg ₹4–5 LPA, highest ₹6–10 LPA)."
     },
     {
-      id: "skill-labs",
-      name: "AICTE IDEA Lab & Innovation Centre (IIC)",
-      category: "Academic",
-      blockId: "block-f",
-      floor: "1st Floor",
-      hours: "During lab sessions",
-      directions: "CSE block 1st floor; AICTE IDEA Lab, PDA IPR Cell, and Innovation & Incubation Centre.",
-      keywords: ["skill", "idea lab", "workshop", "iic", "ipr", "innovation"],
-      description: "Hands-on prototyping, AICTE IDEA Lab, PDA IPR Cell, and Innovation & Incubation Centre."
-    },
-    {
       id: "nptel",
       name: "NPTEL Local Chapter Centre",
       category: "Academic",
@@ -547,17 +524,6 @@ const campusData = {
       directions: "Main administrative block directly inside main gate.",
       keywords: ["admin", "principal", "office"],
       description: "Principal office, Vice Principals, Exam Section, IQAC, and college administration."
-    },
-    {
-      id: "hostel",
-      name: "Student Hostels",
-      category: "Housing",
-      blockId: "block-o",
-      floor: "Ground to 3rd Floor",
-      hours: "24/7 for residents",
-      directions: "Walk past the Student Services Zone (Canteen/Bank) towards the far northeast end of the campus road.",
-      keywords: ["hostel", "rooms", "dorm", "accommodation", "residence", "mess", "fees"],
-      description: "Separate boys' and girls' hostels with Wi-Fi, common rooms, mess (~₹2,000–₹3,000/month), and 24/7 security. Annual room rent ranges ~₹25,000–₹40,000 (+ ~₹5,000 refundable deposit)."
     },
     {
       id: "transport",
